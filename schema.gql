@@ -1,0 +1,99 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Category {
+  color: String
+  createdAt: DateTime!
+  id: ID!
+  name: String!
+  todos: [Todo!]
+  updatedAt: DateTime!
+}
+
+input CreateCategoryInput {
+  color: String
+  name: String!
+}
+
+input CreateTodoInput {
+  categoryIds: [ID!]
+  description: String
+  dueDate: DateTime
+  priority: String!
+  status: String!
+  title: String!
+}
+
+input CreateUserInput {
+  email: String!
+  name: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createCategory(input: CreateCategoryInput!): Category!
+  createTodo(input: CreateTodoInput!): Todo!
+  createUser(input: CreateUserInput!): User!
+  removeCategory(id: ID!): Boolean!
+  removeTodo(id: ID!): Todo!
+  updateCategory(id: ID!, input: UpdateCategoryInput!): Category!
+  updateTodo(id: ID!, input: UpdateTodoInput!): Todo!
+}
+
+type Query {
+  categories: [Category!]!
+  category(id: ID!): Category!
+  todo(id: ID!): Todo!
+  todos: [Todo!]!
+  user(id: Int!): User
+  users: [User!]!
+}
+
+type Todo {
+  categories: [Category!]
+  createdAt: DateTime!
+  description: String
+  dueDate: DateTime
+  id: ID!
+  priority: TodoPriority!
+  status: TodoStatus!
+  title: String!
+  updatedAt: DateTime!
+}
+
+enum TodoPriority {
+  HIGH
+  LOW
+  MEDIUM
+}
+
+enum TodoStatus {
+  DONE
+  IN_PROGRESS
+  PENDING
+}
+
+input UpdateCategoryInput {
+  color: String
+  name: String
+}
+
+input UpdateTodoInput {
+  categoryIds: [ID!]
+  description: String
+  dueDate: DateTime
+  priority: String
+  status: String
+  title: String
+}
+
+type User {
+  email: String!
+  id: Int!
+  name: String!
+}
